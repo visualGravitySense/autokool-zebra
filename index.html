@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Zebra Autokool - Autokool Tallinnas, Tartus, Pärnus ja Raplas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #f39c12;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --white: #ffffff;
+            --zebra-1: #1a1a1a;
+            --zebra-2: #f0f0f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--primary);
+            overflow-x: hidden;
+        }
+
+        /* МОТИВАЦИЯ: Мотивационный баннер с срочностью */
+        .motivation-banner {
+            background: linear-gradient(135deg, var(--secondary) 0%, #c0392b 100%);
+            color: var(--white);
+            padding: 0.8rem 0;
+            text-align: center;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+            box-shadow: 0 2px 10px rgba(231,76,60,0.3);
+            cursor: pointer;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.9; }
+        }
+
+        .motivation-banner span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--zebra-1) 0%, var(--dark) 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 1rem;
+        }
+
+        .contact-quick {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-quick a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-quick a:hover {
+            color: var(--accent);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(45deg, var(--white), var(--zebra-1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(26,26,26,0.95), rgba(52,73,94,0.9)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="zebra" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><rect fill="%23f0f0f0" width="100" height="100"/><rect fill="%231a1a1a" width="40" height="100"/></pattern></defs><rect fill="url(%23zebra)" width="1200" height="600" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🦓';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.05;
+            right: -5rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* МОТИВАЦИЯ: Улучшенная Hero секция с социальными доказательствами */
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        /* МОТИВАЦИЯ: Социальные доказательства */
+        .social-proof {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .proof-item {
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .proof-item:hover {
+            transform: scale(1.1);
+        }
+
+        .proof-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+            color: var(--accent);
+        }
+
+        .proof-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* МОТИВАЦИЯ: Trust badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .trust-badge:hover {
+            transform: scale(1.1);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .hero-locations {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .location-badge {
+            background: rgba(255,255,255,0.15);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .location-badge:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-3px);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ПРОМПТЫ: Крупные, заметные кнопки */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), #c0392b);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(231,76,60,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231,76,60,0.6);
+        }
+
+        .btn-primary span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: var(--white);
+            border: 2px solid var(--white);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .categories {
+            padding: 4rem 0;
+            background: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        /* СПОСОБНОСТЬ: Улучшенная навигация и читаемость */
+        .category-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            text-align: center;
+            border: 3px solid transparent;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: var(--accent);
+        }
+
+        /* ABILITY: Автовыбор первой категории (опционально) */
+        .category-card.auto-selected {
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(243,156,18,0.3);
+        }
+
+        /* ПРОМПТЫ: Четкие призывы к действию в карточках */
+        .category-card .cta-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--secondary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: gap 0.3s;
+        }
+
+        .category-card .cta-link::after {
+            content: ' →';
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .category-card:hover .cta-link::after {
+            transform: translateX(5px);
+        }
+
+        /* МОТИВАЦИЯ: Бейдж популярности */
+        .popular-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .category-type {
+            display: inline-block;
+            background: var(--light);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 0.3rem;
+            color: var(--dark);
+        }
+
+        .advantages {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: var(--white);
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .advantage-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .advantage-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        .advantage-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .testimonials {
+            padding: 4rem 0;
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--accent);
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.3;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        /* ПРОМПТЫ: Улучшенная CTA секция */
+        .cta-section {
+            background: linear-gradient(135deg, var(--secondary) 0%, #c0392b 100%);
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* МОТИВАЦИЯ: Дополнительные CTA кнопки */
+        .cta-buttons-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CUE: Бейдж внимания на зоне загрузки */
+        .attention-badge {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(26, 26, 26, 0.95);
+            color: var(--white);
+            padding: 2rem 3rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            z-index: 10001;
+            display: none;
+            text-align: center;
+            animation: fadeInScale 0.5s ease-out;
+            border: 2px solid var(--accent);
+        }
+
+        .attention-badge.show {
+            display: block;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* REACTION: Анимация галочек при взаимодействии */
+        .service-card.selected::before {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background: var(--accent);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            animation: checkmark 0.5s ease-out;
+            z-index: 10;
+        }
+
+        @keyframes checkmark {
+            0% {
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+            }
+        }
+
+        /* REACTION: Конфетти при успехе */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--secondary);
+            position: absolute;
+            animation: confettiFall 3s linear forwards;
+            z-index: 10002;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* EVALUATION: Блок "Что вы получите" */
+        .value-preview {
+            background: rgba(255,255,255,0.15);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem auto;
+            max-width: 800px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .value-preview h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .value-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .value-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            color: var(--white);
+            font-size: 1rem;
+        }
+
+        .value-item::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* EVALUATION: Индикатор времени/усилий */
+        .effort-indicator {
+            display: inline-block;
+            background: rgba(243,156,18,0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            color: var(--white);
+            font-weight: 600;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ABILITY: Подсказки при наведении */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--dark);
+            color: var(--white);
+            text-align: center;
+            border-radius: 6px;
+            padding: 0.5rem;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* TIMING: Контекстные подсказки */
+        .contextual-hint {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            max-width: 250px;
+            display: none;
+            animation: slideInUp 0.5s ease-out;
+        }
+
+        .contextual-hint.show {
+            display: block;
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* EXECUTION: Прогресс-бар для регистрации */
+        .progress-container {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem auto;
+            max-width: 800px;
+            display: none !important;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 100;
+        }
+
+        .progress-container.show {
+            display: block !important;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .progress-container.show {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            width: 0%;
+            transition: width 0.5s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--white);
+        }
+
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .progress-step.active {
+            opacity: 1;
+            font-weight: bold;
+        }
+
+        .progress-step.completed::before {
+            content: '✓ ';
+            color: var(--accent);
+        }
+
+        /* ПРОМПТЫ: Визуальные индикаторы интерактивности */
+        .interactive-hint {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: bounce 2s infinite;
+            z-index: 999;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .interactive-hint:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+
+        /* HABITS: Быстрый выбор - популярные шаблоны */
+        .quick-choice-section {
+            background: var(--light);
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .quick-choice-title {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .quick-templates {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .quick-template {
+            background: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 25px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .quick-template:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .quick-template.popular::before {
+            content: '🔥';
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            font-size: 1.2rem;
+        }
+
+        .quick-template.selected {
+            background: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+
+        /* INTUITIVE: Рекомендации для вас */
+        .intuitive-recommendations {
+            background: linear-gradient(135deg, rgba(231,76,60,0.1), rgba(243,156,18,0.1));
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border: 2px dashed var(--secondary);
+        }
+
+        .recommendation-title {
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .recommendation-badge {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .recommendation-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .recommendation-card:hover {
+            border-color: var(--accent);
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .recommendation-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .recommendation-text {
+            flex: 1;
+        }
+
+        .recommendation-text strong {
+            color: var(--secondary);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* ACTIVE MINDSET: Персонализация - выбор образа */
+        .mindset-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: var(--white);
+            padding: 3rem 0;
+            margin: 2rem 0;
+        }
+
+        .mindset-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .mindset-subtitle {
+            text-align: center;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .mindset-chips {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .mindset-chip {
+            background: rgba(255,255,255,0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            backdrop-filter: blur(10px);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .mindset-chip:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .mindset-chip.selected {
+            background: var(--white);
+            color: var(--primary);
+            border-color: var(--white);
+            font-weight: bold;
+        }
+
+        /* HEURISTICS: Простые правила выбора */
+        .heuristics-section {
+            background: #fff9e6;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border-left: 5px solid var(--accent);
+        }
+
+        .heuristics-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .heuristics-rules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .heuristic-rule {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .heuristic-rule-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .heuristic-rule-title {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* FOCUSED CALCULATION: Расширенные настройки */
+        .focused-details {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            display: none;
+        }
+
+        .focused-details.show {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .focused-toggle {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: block;
+            margin: 1rem auto;
+        }
+
+        .focused-toggle:hover {
+            background: var(--dark);
+            transform: scale(1.05);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .metric-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+            display: block;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* Индикатор режима мышления */
+        .thinking-mode-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(44, 62, 80, 0.9);
+            color: var(--white);
+            padding: 0.8rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            z-index: 998;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .thinking-mode-indicator .mode-label {
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        footer {
+            background: var(--zebra-1);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            margin-bottom: 0.5rem;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero-locations {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .categories-grid,
+            .advantages-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-proof {
+                gap: 1.5rem;
+            }
+
+            .proof-number {
+                font-size: 1.5rem;
+            }
+
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .cta-buttons-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .interactive-hint {
+                bottom: 10px;
+                right: 10px;
+                left: 10px;
+                font-size: 0.9rem;
+                padding: 0.8rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- МОТИВАЦИЯ: Мотивационный баннер -->
+    <div class="motivation-banner" onclick="showNotification('Registreeru täna ja saada eripakkumine!')">
+        <span>🔥 ERIPAKKUMINE</span>
+        <span>|</span>
+        <span>Registreeru enne kuu lõppu ja saa soodustus</span>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="contact-quick">
+                    <a href="tel:+372">📞 Helista</a>
+                    <a href="mailto:info@autokoolzebra.eu">✉️ info@autokoolzebra.eu</a>
+                </div>
+                <div class="contact-quick">
+                    <a href="#registreeru">Registreeru</a>
+                </div>
+            </div>
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🦓</span>
+                    <span>ZEBRA AUTOKOOL</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#meist">Meist</a></li>
+                        <li><a href="#kategooriad">Kategooriad</a></li>
+                        <li><a href="#eelised">Eelised</a></li>
+                        <li><a href="#arvamused">Arvamused</a></li>
+                        <li><a href="#kontakt">Kontakt</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Autokool Mitmes Eesti Linnas</h1>
+                <p class="hero-subtitle">Professionaalne sõidu- ja liiklusõppe pakkuja</p>
+                
+                <!-- МОТИВАЦИЯ: Социальные доказательства -->
+                <div class="social-proof">
+                    <div class="proof-item">
+                        <span class="proof-number">4.9★</span>
+                        <span class="proof-label">Keskmine hinnang</span>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-number">1500+</span>
+                        <span class="proof-label">Õpilasi</span>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-number">95%</span>
+                        <span class="proof-label">Läbimise määr</span>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-number">24/7</span>
+                        <span class="proof-label">Tugi</span>
+                    </div>
+                </div>
+
+                <div class="hero-locations">
+                    <div class="location-badge">📍 Tartu</div>
+                    <div class="location-badge">📍 Tallinn</div>
+                    <div class="location-badge">📍 Pärnu</div>
+                    <div class="location-badge">📍 Rapla</div>
+                </div>
+
+                <!-- МОТИВАЦИЯ: Trust badges -->
+                <div class="trust-badges">
+                    <div class="trust-badge">✅ Garantitud tulemus</div>
+                    <div class="trust-badge">✅ Kogenud õpetajad</div>
+                    <div class="trust-badge">✅ Uued autod</div>
+                </div>
+
+                <!-- EVALUATION: Блок "Что вы получите" -->
+                <div class="value-preview">
+                    <h3>Mida sa saad?</h3>
+                    <div class="value-list">
+                        <div class="value-item">Garantitud sertifikaat</div>
+                        <div class="value-item">Kogenud õpetajad</div>
+                        <div class="value-item">Uued autod</div>
+                        <div class="value-item">Paindlik ajakava</div>
+                    </div>
+                    <div class="effort-indicator">⏱️ Registreerimine võtab ~2 minutit</div>
+                </div>
+
+                <div class="cta-buttons">
+                    <a href="#kategooriad" class="btn btn-primary" onclick="startRegistration()"><span>Vali Kategooria</span></a>
+                    <a href="#kontakt" class="btn btn-secondary">Võta Ühendust</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HABITS: Быстрый выбор - популярные шаблоны -->
+    <section class="quick-choice-section">
+        <div class="container">
+            <h2 class="quick-choice-title">⚡ Kiire valik - vali populaarne variant</h2>
+            <div class="quick-templates">
+                <div class="quick-template popular" onclick="applyQuickTemplate('b')">
+                    <span>✅</span>
+                    <span>B Kategooria</span>
+                </div>
+                <div class="quick-template" onclick="applyQuickTemplate('a')">
+                    <span>🏍️</span>
+                    <span>A Kategooria</span>
+                </div>
+                <div class="quick-template" onclick="applyQuickTemplate('am')">
+                    <span>🛵</span>
+                    <span>AM Kategooria</span>
+                </div>
+                <div class="quick-template" onclick="applyQuickTemplate('a1')">
+                    <span>🏍️</span>
+                    <span>A1 Kategooria</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTUITIVE: Рекомендации для вас -->
+    <section class="container">
+        <div class="intuitive-recommendations">
+            <div class="recommendation-title">
+                <span>💡</span>
+                <span>Enamik kliente valib:</span>
+                <span class="recommendation-badge">POPULAARNE VALIK</span>
+            </div>
+            <div class="recommendation-card" onclick="selectRecommendedCategory('b')">
+                <div class="recommendation-icon">🎯</div>
+                <div class="recommendation-text">
+                    <strong>B Kategooria</strong>
+                    <p>Kõige populaarsem valik! Sõiduautod kuni 3500 kg. Manuaal ja automaat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTIVE MINDSET: Персонализация -->
+    <section class="mindset-section">
+        <div class="container">
+            <h2 class="mindset-title">Vali, mis sulle oluline on:</h2>
+            <p class="mindset-subtitle">Me kohandame pakkumise vastavalt sinu vajadustele</p>
+            <div class="mindset-chips">
+                <div class="mindset-chip" onclick="selectMindset('kiire')">⚡ Kiire algus</div>
+                <div class="mindset-chip" onclick="selectMindset('soodne')">💰 Soodne hind</div>
+                <div class="mindset-chip" onclick="selectMindset('paindlik')">🔄 Paindlikus</div>
+                <div class="mindset-chip" onclick="selectMindset('usaldus')">🛡️ Usaldus</div>
+                <div class="mindset-chip" onclick="selectMindset('aeg')">⏱️ Aja kokkuhoid</div>
+                <div class="mindset-chip" onclick="selectMindset('kvaliteet')">⭐ Kvaliteet</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HEURISTICS: Простые правила выбора -->
+    <section class="container">
+        <div class="heuristics-section">
+            <h2 class="heuristics-title">📋 Lihtsad reeglid valikuks</h2>
+            <div class="heuristics-rules">
+                <div class="heuristic-rule">
+                    <div class="heuristic-rule-icon">🚗</div>
+                    <div class="heuristic-rule-title">Sõiduautojuht?</div>
+                    <p>Vali B kategooria - see on kõige populaarsem valik sõiduautojuhtidele.</p>
+                </div>
+                <div class="heuristic-rule">
+                    <div class="heuristic-rule-icon">🏍️</div>
+                    <div class="heuristic-rule-title">Mootorrattur?</div>
+                    <p>A kategooria sobib neile, kes soovivad sõita kõikidel mootorratastel.</p>
+                </div>
+                <div class="heuristic-rule">
+                    <div class="heuristic-rule-icon">⏱️</div>
+                    <div class="heuristic-rule-title">Kiiresti vaja?</div>
+                    <p>Kiirendi võimalus võimaldab läbida koolituse kiiremini.</p>
+                </div>
+                <div class="heuristic-rule">
+                    <div class="heuristic-rule-icon">📋</div>
+                    <div class="heuristic-rule-title">Ei ole kindel?</div>
+                    <p>Helista meile - aitame valida sulle sobivaima variandi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories" id="kategooriad">
+        <div class="container">
+            <h2 class="section-title">Meie Kategooriad</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="selectCategory('am')">
+                    <div class="category-icon">🏍️</div>
+                    <h3>AM Kategooria</h3>
+                    <p>Mopeedid ja kerged kvadritsiklid</p>
+                    <div class="category-type">Tartu</div>
+                </div>
+                <div class="category-card" onclick="selectCategory('a1')">
+                    <div class="category-icon">🏍️</div>
+                    <h3>A1 Kategooria</h3>
+                    <p>Mootorrattad kuni 125 cm³</p>
+                    <div class="category-type">Tartu</div>
+                </div>
+                <div class="category-card" onclick="selectCategory('a2')">
+                    <div class="category-icon">🏍️</div>
+                    <h3>A2 Kategooria</h3>
+                    <p>Keskmise võimsusega mootorrattad</p>
+                    <div class="category-type">Tartu</div>
+                </div>
+                <div class="category-card" onclick="selectCategory('a')">
+                    <div class="category-icon">🏍️</div>
+                    <h3>A Kategooria</h3>
+                    <p>Kõik mootorrattad</p>
+                    <div class="category-type">Tartu</div>
+                </div>
+                <div class="category-card" onclick="selectCategory('b')">
+                    <div class="popular-badge">🔥 Populaarne</div>
+                    <div class="category-icon">🚗</div>
+                    <h3>B Kategooria</h3>
+                    <p>Sõiduautod kuni 3500 kg</p>
+                    <div class="category-type">Manuaal</div>
+                    <div class="category-type">Automaat</div>
+                    <div style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                        Tartu • Tallinn • Pärnu • Rapla
+                    </div>
+                    <a href="#kontakt" class="cta-link">Registreeru kohe</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="advantages" id="eelised">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Miks Eelistada Zebra Autokooli?</h2>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <h3>💰 Soodsad Hinnad</h3>
+                    <p>Konkurentsivõimeline hinnapoliitika ilma kvaliteedi kaotamiseta. Parimad pakkumised turul.</p>
+                </div>
+                <div class="advantage-card">
+                    <h3>🚗 Uued Autod</h3>
+                    <p>Kaasaegsed ja tehniliselt korras õppesõidukid. Mugav ja turvaline õppekeskkond.</p>
+                </div>
+                <div class="advantage-card">
+                    <h3>👤 Individuaalne Lähenemine</h3>
+                    <p>Igale õpilasele kohandatud õppekava. Arvestame sinu võimetega ja eesmärkidega.</p>
+                </div>
+                <div class="advantage-card">
+                    <h3>🏆 Tartu Parimad Tulemused</h3>
+                    <p>Meie õpilased läbivad Transpordiameti eksamid edukalt. Kõrge läbimisprotsent.</p>
+                </div>
+                <div class="advantage-card">
+                    <h3>👨‍🏫 Kogenud Õpetajad</h3>
+                    <p>Professionaalsed ja kannatlikud sõiduõpetajad. Aastatepikkune kogemus.</p>
+                </div>
+                <div class="advantage-card">
+                    <h3>🏢 Korras Õpperuumid</h3>
+                    <p>Puhtad ja kaasaegsed klassiruumid. Mugav õpikeskkond teoreetiliseks õppeks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="arvamused">
+        <div class="container">
+            <h2 class="section-title">Mida Õpilased Arvavad?</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Väga toredad õpetajad! Individuaalne lähenemine ja kannatlikkus aitasid mul eksamist edukalt läbi minna.</p>
+                    <p class="testimonial-author">— Maria, B-kategooria</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Sain kõik väga kiiresti selgeks! Õpetajad oskavad hästi seletada ja tunnevad oma ala.</p>
+                    <p class="testimonial-author">— Andres, B-kategooria</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Suurepärane autokool! Uued autod, paindlik ajakava ja professionaalne lähenemine. Soovitan soojalt!</p>
+                    <p class="testimonial-author">— Kristina, B-kategooria</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРОМПТЫ: Улучшенная CTA секция -->
+    <section class="cta-section" id="registreeru">
+        <div class="container">
+            <h2>Alusta Oma Sõiduteed Täna!</h2>
+            <p>Liitu Zebra Autokooliga ja omanda juhiluba professionaalide juures</p>
+            <p style="font-size: 1rem; margin-top: 0.5rem; opacity: 0.9;">⚡ Kiire registreerimine | 💰 Soodne hind | ✅ Garantitud tulemus</p>
+            <div class="cta-buttons-group">
+                <a href="#kontakt" class="btn btn-primary"><span>📞 Registreeru Kohe</span></a>
+                <a href="tel:+372" class="btn btn-secondary">Helista: +372 XXX XXXX</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUE: Бейдж внимания -->
+    <div class="attention-badge" id="attentionBadge">
+        <h3>💡 Alusta siit!</h3>
+        <p>Vali oma kategooria ja registreeru mõne sekundiga</p>
+        <button onclick="closeAttentionBadge()" style="margin-top: 1rem; padding: 0.5rem 1rem; border: none; border-radius: 5px; cursor: pointer; background: var(--accent); color: var(--white); font-weight: bold;">Sain aru</button>
+    </div>
+
+    <!-- EXECUTION: Прогресс-бар (будет показан при выборе категории) -->
+    <section style="background: var(--light); padding: 2rem 0;">
+        <div class="container">
+            <div class="progress-container" id="progressContainer">
+                <h3 style="text-align: center; margin-bottom: 1rem; color: var(--white);">📊 Registreerimise edenemine</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill">0%</div>
+                </div>
+                <div class="progress-steps">
+                    <div class="progress-step completed" id="step1">✓ Kategooria valik</div>
+                    <div class="progress-step" id="step2">Kontaktandmed</div>
+                    <div class="progress-step" id="step3">Kinnitamine</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOCUSED CALCULATION: Расширенные детали -->
+    <section class="container">
+        <button class="focused-toggle" onclick="toggleFocusedDetails()">
+            📊 Näita detailseid andmeid
+        </button>
+        <div class="focused-details" id="focusedDetails">
+            <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--primary);">Detailne analüüs ja tulemused</h3>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-value">2 min</span>
+                    <span class="metric-label">Registreerimise aeg</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">95%</span>
+                    <span class="metric-label">Läbimise määr</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">30h</span>
+                    <span class="metric-label">Koolituse kestus</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">24/7</span>
+                    <span class="metric-label">Tugi</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">1500+</span>
+                    <span class="metric-label">Õpilasi</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">4.9★</span>
+                    <span class="metric-label">Keskmine hinnang</span>
+                </div>
+            </div>
+            <div style="margin-top: 2rem; padding: 1.5rem; background: var(--white); border-radius: 10px;">
+                <h4 style="color: var(--secondary); margin-bottom: 1rem;">Miks valida meid?</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">✓ Kogenud õpetajad koos 10+ aasta kogemusega</li>
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">✓ Uued ja kaasaegsed õppesõidukid</li>
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">✓ Paindlik ajakava - ka nädalavahetustel</li>
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">✓ Täielik tugi dokumentide vormistamisel</li>
+                    <li style="padding: 0.5rem 0;">✓ Garantitud sertifikaat pärast edukat läbimist</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMING: Контекстные подсказки -->
+    <div class="contextual-hint" id="contextualHint">
+        <strong>💡 Nõuanne:</strong>
+        <p id="hintText">Vali kategooria, et alustada registreerimist</p>
+    </div>
+
+    <!-- Индикатор режима мышления -->
+    <div class="thinking-mode-indicator" id="thinkingMode">
+        <span>Mõtlemise režiim:</span>
+        <span class="mode-label" id="modeLabel">HABITS</span>
+    </div>
+
+    <!-- ПРОМПТЫ: Плавающая подсказка -->
+    <div class="interactive-hint" onclick="document.querySelector('#kontakt').scrollIntoView({behavior: 'smooth'})">
+        💬 Vajad abi? Võta ühendust!
+    </div>
+
+    <footer id="kontakt">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Zebra Autokool</h3>
+                    <p>Professionaalne sõidu- ja liiklusõppe pakkuja mitmes Eesti linnas.</p>
+                    <p style="margin-top: 1rem;">Individuaalne lähenemine ja kvaliteetne õpe.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontakt</h3>
+                    <p>📧 info@autokoolzebra.eu</p>
+                    <p>📞 Helista meile</p>
+                    <p>🕒 E-R: 9:00 - 18:00</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Asukohad</h3>
+                    <p>📍 Tartu (peakontor)</p>
+                    <p>📍 Tallinn</p>
+                    <p>📍 Pärnu</p>
+                    <p>📍 Rapla</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Kategooriad</h3>
+                    <p>AM, A1, A2, A kategooriad</p>
+                    <p>B-kategooria (manuaal ja automaat)</p>
+                    <p>Kõikides linnades</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Zebra Autokool. Kõik õigused kaitstud.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CUE: Уведомления -->
+    <div class="notification" id="notification" style="display: none; position: fixed; top: 20px; right: 20px; background: var(--secondary); color: white; padding: 1rem 1.5rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 10000; max-width: 300px; animation: slideInRight 0.5s ease-out;">
+        <span style="position: absolute; top: 5px; right: 10px; cursor: pointer; font-size: 1.2rem; font-weight: bold;" onclick="closeNotification()">×</span>
+        <div id="notification-text"></div>
+    </div>
+
+    <script>
+        let selectedCategory = null;
+        let selectedMindset = null;
+        let currentThinkingMode = 'HABITS';
+        let inactivityTimer;
+        let attentionBadgeShown = false;
+
+        // CUE: Показ бейджа внимания через 2 секунды бездействия
+        function resetInactivityTimer() {
+            clearTimeout(inactivityTimer);
+            if (!attentionBadgeShown) {
+                inactivityTimer = setTimeout(() => {
+                    document.getElementById('attentionBadge').classList.add('show');
+                    attentionBadgeShown = true;
+                }, 2000);
+            }
+        }
+
+        // Отслеживание активности
+        ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart'].forEach(event => {
+            document.addEventListener(event, resetInactivityTimer);
+        });
+
+        resetInactivityTimer();
+
+        function closeAttentionBadge() {
+            document.getElementById('attentionBadge').classList.remove('show');
+        }
+
+        // CUE: Уведомления
+        function showNotification(text) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            notificationText.textContent = text;
+            notification.style.display = 'block';
+            setTimeout(() => {
+                closeNotification();
+            }, 5000);
+        }
+
+        function closeNotification() {
+            document.getElementById('notification').style.display = 'none';
+        }
+
+        // HABITS: Применение быстрого шаблона
+        function applyQuickTemplate(templateId) {
+            // Убираем предыдущий выбор
+            document.querySelectorAll('.quick-template').forEach(t => {
+                t.classList.remove('selected');
+            });
+            
+            // Выделяем выбранный шаблон
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('selected');
+            }
+            
+            // Автоматически выбираем соответствующую категорию
+            selectCategory(templateId);
+            
+            // Обновляем режим мышления
+            updateThinkingMode('HABITS');
+            
+            showNotification('Kiire valik rakendatud! Järgmine samm on registreerimine.');
+        }
+
+        // INTUITIVE: Выбор рекомендованной категории
+        function selectRecommendedCategory(categoryId) {
+            selectCategory(categoryId);
+            updateThinkingMode('INTUITIVE');
+            showNotification('Suurepärane valik! See on kõige populaarsem variant.');
+        }
+
+        // ACTIVE MINDSET: Выбор чипа персонализации
+        function selectMindset(mindset) {
+            // Убираем предыдущий выбор
+            document.querySelectorAll('.mindset-chip').forEach(chip => {
+                chip.classList.remove('selected');
+            });
+            
+            // Выделяем выбранный чип
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('selected');
+            }
+            selectedMindset = mindset;
+            
+            // Персонализируем рекомендации
+            personalizeRecommendations(mindset);
+            updateThinkingMode('ACTIVE_MINDSET');
+        }
+
+        function personalizeRecommendations(mindset) {
+            const recommendations = {
+                'kiire': 'Kiire alguse jaoks soovitame B-kategooriat - kiireim tee juhilubani.',
+                'soodne': 'Soodse hinna jaoks vali AM kategooria - kõige soodsam variant.',
+                'paindlik': 'Paindlikuse jaoks sobib meie paindlik ajakava - koolitused ka nädalavahetustel.',
+                'usaldus': 'Usalduse jaoks vali meie koolitus - 95% läbimise määr ja kogenud õpetajad.',
+                'aeg': 'Aja kokkuhoiuks soovitame kiirendi võimalust - lõpeta koolitus kiiremini.',
+                'kvaliteet': 'Kvaliteedi jaoks vali B-kategooria - kõige populaarsem ja kõige kogenum õpetajate meeskond.'
+            };
+            
+            showContextualHint(recommendations[mindset] || 'Suurepärane valik!');
+        }
+
+        // REACTION: Выбор категории с анимацией галочки
+        function selectCategory(categoryId) {
+            // Убираем предыдущий выбор
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Добавляем галочку на выбранную карточку
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('selected');
+            } else {
+                // Если event не доступен, находим карточку по categoryId
+                const cards = document.querySelectorAll('.category-card');
+                cards.forEach(card => {
+                    if (card.onclick && card.onclick.toString().includes(categoryId)) {
+                        card.classList.add('selected');
+                    }
+                });
+            }
+            
+            selectedCategory = categoryId;
+            
+            // Показываем прогресс-бар и прокручиваем к нему
+            const progressContainer = document.getElementById('progressContainer');
+            progressContainer.classList.add('show');
+            updateProgress(33);
+            document.getElementById('step1').classList.add('completed');
+            document.getElementById('step2').classList.add('active');
+            
+            // Прокручиваем к прогресс-бару
+            setTimeout(() => {
+                progressContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 300);
+            
+            // Показываем контекстную подсказку
+            showContextualHint('Suurepärane valik! Järgmine samm on täita kontaktandmed.');
+            
+            // Показываем уведомление
+            showNotification('Kategooria valitud! Järgmine samm on registreerimine.');
+            
+            // Обновляем режим мышления
+            updateThinkingMode('HEURISTICS');
+        }
+
+        // EVALUATION: Обновление прогресса
+        function updateProgress(percent) {
+            const progressFill = document.getElementById('progressFill');
+            progressFill.style.width = percent + '%';
+            progressFill.textContent = percent + '%';
+        }
+
+        // EXECUTION: Начало регистрации
+        function startRegistration() {
+            if (!selectedCategory) {
+                showNotification('Palun vali esmalt kategooria!');
+                return;
+            }
+            
+            updateProgress(66);
+            document.getElementById('step2').classList.add('completed');
+            document.getElementById('step2').classList.remove('active');
+            document.getElementById('step3').classList.add('active');
+            
+            setTimeout(() => {
+                updateProgress(100);
+                document.getElementById('step3').classList.add('completed');
+                document.getElementById('step3').classList.remove('active');
+                
+                // REACTION: Конфетти при успехе
+                createConfetti();
+                
+                setTimeout(() => {
+                    showNotification('Registreerimine õnnestus! Võtame teiega ühendust lähiajal.');
+                }, 500);
+            }, 1000);
+        }
+
+        // REACTION: Создание конфетти
+        function createConfetti() {
+            const colors = ['#e74c3c', '#f39c12', '#2c3e50', '#3498db', '#9b59b6'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 50);
+            }
+        }
+
+        // TIMING: Контекстные подсказки
+        function showContextualHint(text) {
+            const hint = document.getElementById('contextualHint');
+            const hintText = document.getElementById('hintText');
+            hintText.textContent = text;
+            hint.classList.add('show');
+            
+            setTimeout(() => {
+                hint.classList.remove('show');
+            }, 5000);
+        }
+
+        // FOCUSED CALCULATION: Переключение детальных данных
+        function toggleFocusedDetails() {
+            const details = document.getElementById('focusedDetails');
+            details.classList.toggle('show');
+            
+            if (details.classList.contains('show')) {
+                updateThinkingMode('FOCUSED_CALCULATION');
+                if (event && event.target) {
+                    event.target.textContent = '📊 Peida detailne info';
+                }
+            } else {
+                if (event && event.target) {
+                    event.target.textContent = '📊 Näita detailseid andmeid';
+                }
+            }
+        }
+
+        // Обновление индикатора режима мышления
+        function updateThinkingMode(mode) {
+            currentThinkingMode = mode;
+            const modeLabels = {
+                'HABITS': 'HABITS (Kiire valik)',
+                'INTUITIVE': 'INTUITIVE (Soovitus)',
+                'ACTIVE_MINDSET': 'ACTIVE MINDSET (Personaalne)',
+                'HEURISTICS': 'HEURISTICS (Reeglid)',
+                'FOCUSED_CALCULATION': 'FOCUSED CALCULATION (Detailne)'
+            };
+            
+            const modeLabel = document.getElementById('modeLabel');
+            if (modeLabel) {
+                modeLabel.textContent = modeLabels[mode] || mode;
+            }
+        }
+
+        // TIMING: Динамические подсказки при скролле
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 500 && !selectedCategory) {
+                showContextualHint('Oled juba pool teed! Vali kategooria ja alusta registreerimist.');
+                updateThinkingMode('HEURISTICS');
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // Инициализация - показываем режим HABITS по умолчанию
+        updateThinkingMode('HABITS');
+
+        // Плавная прокрутка для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
